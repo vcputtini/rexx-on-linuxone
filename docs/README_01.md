@@ -26,7 +26,7 @@ A tabela a seguir nos dá um visão geral disso:
 | Natureza | Hipervisor Tipo 1 | Hipervisor Tipo 1 open source integrado ao kernel Linux (s390x) |
 | Foco opecional | Alta densidade de guests (centenas de milhares de VMs) e overcommit eficiente | Automação cloud-native, APIs/ferramentas padrão Linux/KVM |
 | Dispositivos de I/O | Virtualização com forte integração ao ecosistema de canais e gestão tradicional | O host abstrai dispositivos para o guest, tais como canais virtuais compartilhados e dispositivos virtio-ccw, virtio-net e virtio-blk |
-| Operação | Controle de IPL/gerenciamento no z/VM | Controle de IPL np KVM |
+| Operação | Controle de IPL/gerenciamento no z/VM | Controle de IPL no KVM |
 
 Isolamento de contêiners e cryptografia
 

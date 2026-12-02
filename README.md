@@ -1,10 +1,10 @@
 ## REXX no IBM LinuxONE com RHEL 9
 
-Usando REXX desde os ano 80 e sistemas operacionais UNIX-like também nesse período e nos anos 90 utilizando plataforma baixa, mais especificamente o IBM OS/2 desenvolvi diversos trabalhos em REXX, chegando ao ponto de usar o Watcom VX/REXX for OS/2 para desenvolver sistemas administrativos (Contas à pagar/receber, estoque etc.) com banco de dados IBM DB2, nesse caso por vezes o banco estava no mainframe, noutros usavamos o DB2 para OS/2, entre outros. No início dos anos 2000, tomei conhecimento sobre o Regina REXX, e decidi testa-lo. Percebi imediatamente que tratava de um interpretado robusto e confiável, então desde aquela época eu uso o Regina REXX.
+Usando REXX desde os ano 80 e sistemas operacionais UNIX-like também nesse período e nos anos 90 utilizando plataforma baixa, mais especificamente o IBM OS/2 desenvolvi diversos trabalhos em REXX, chegando ao ponto de usar o Watcom VX/REXX for OS/2 para desenvolver sistemas administrativos (Contas à pagar/receber, estoque etc.) com banco de dados IBM DB2, nesse caso por vezes o banco estava no mainframe, noutros usavamos o DB2 para OS/2, entre outros. No início dos anos 2000, tomei conhecimento sobre o Regina REXX, e decidi testa-lo. Percebi imediatamente que se tratava de um interpretador robusto e confiável, então desde aquela época eu uso o Regina REXX.
 
-O REXX é uma linguagem pouco conhecida por usuários de sistemas Linux, e vejo no  LinuxONE uma grande oportunidade para usarmos esta linguagem como facilitadora das operações administrativas agregando mais poder aos scripts em shell Bash.<br>
+O REXX é uma linguagem pouco conhecida por usuários de sistemas Linux, e vejo no  LinuxONE uma grande oportunidade para usarmos esta linguagem como facilitadora as operações administrativas e agregando mais poder aos scripts em shell Bash.<br>
 
-Como LinuxONE faz parte da família IBM Z e faz todo o sentido integrar o REXX às rotinas operacionais nesta fantástica plataforma.
+Como LinuxONE faz parte da família IBM Z, faz todo o sentido integrar o REXX às rotinas operacionais desta fantástica plataforma.
 
 
 ## ÍNDICE

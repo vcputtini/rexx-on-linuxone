@@ -208,7 +208,7 @@ fi
 %doc doc/regina.pdf doc/regutil.pdf
 
 %changelog
-* Thu Nov 26 2026 Volnei Cervi Puttini <vcputtini@vcplinux.com.br> - 3.9.7-2.el9
+* Thu Nov 26 2026 Volnei Cervi Puttini <vcputtini@vcplinux.com.br> - 3.9.7-3.el9
 - Refactored upstream spec for IBM LinuxONE (s390x) on RHEL 9.8
 - Enforced LP64 64-bit build flags (--enable-64bit) and /usr/lib64 multilib paths
 - Enabled RHEL 9 hardening flags and debuginfo generation
