@@ -28,7 +28,7 @@ mode = TRANSLATE(STRIP(mode))
 
 /* Lista de comandos ls* nativos do s390x (s390-tools) no RHEL 9+ */
 cmds.0 = 6
-cmds.1 = 'lszdev --configured --online'
+cmds.1 = 'lszdev'
 cmds.2 = 'lsdasd -l'
 cmds.3 = 'lsqeth -p'
 cmds.4 = 'lszfcp -V'
@@ -143,7 +143,7 @@ RenderFrame: PROCEDURE EXPOSE out. err.
   ELSE DO j = 1 TO out.0
     IF j > rows_limit THEN DO
       omitted = out.0 - rows_limit
-      SAY ' ... (' || omitted || ' linha(s) omitida(s) para caber no quadro) ...'
+      SAY ' ... (' || omitted || ' linha(s) omitida(s) para caber no terminal) ...'
       LEAVE
     END
     SAY out.j
@@ -165,7 +165,7 @@ WaitStep: PROCEDURE
   PARSE ARG secs, run_mode
   IF run_mode = 'PAUSE' THEN DO
     SAY ''
-    SAY 'Pressione ENTER para o proximo quadro...'
+    SAY 'Pressione ENTER para o proxima tela...'
     PULL .
   END
   ELSE DO

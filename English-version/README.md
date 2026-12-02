@@ -17,6 +17,10 @@ Since LinuxONE is part of the IBM Z family, it makes complete sense to integrate
 4. [Configuring the VIM Editor](docs/README_03.md)
 5. [Examples](docs/README_04.md)
 
+## [The Rexx Language Association ](https://www.rexxla.org/)
+<img src="docs/rexxla.png" alt="markdown language" width="100" height="100">
+
+
 ## LICENSE
 Copyright © 2026 by Volnei Cervi Puttini [README FIRST](LICENSE.md)
 

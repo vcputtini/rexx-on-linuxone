@@ -17,6 +17,10 @@ Como LinuxONE faz parte da família IBM Z, faz todo o sentido integrar o REXX à
 4. [Configurando o Editor VIM](docs/README_03.md)
 5. [Exemplos](docs/README_04.md)
 
+## [The Rexx Language Association ](https://www.rexxla.org/)
+<img src="docs/rexxla.png" alt="markdown language" width="100" height="100">
+
+
 ## LICENSE
 Copyright © 2026 by Volnei Cervi Puttini [README FIRST](LICENSE.md)
 
