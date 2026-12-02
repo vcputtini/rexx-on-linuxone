@@ -6,7 +6,6 @@ O REXX é uma linguagem pouco conhecida por usuários de sistemas Linux, e vejo 
 
 Como LinuxONE faz parte da família IBM Z, faz todo o sentido integrar o REXX às rotinas operacionais desta fantástica plataforma.
 
-
 ## ÍNDICE
 
 1. [Apresentação: REXX no IBM LinuxONE com RHEL 9](docs/README_00.md)
@@ -20,10 +19,8 @@ Como LinuxONE faz parte da família IBM Z, faz todo o sentido integrar o REXX à
 ## [The Rexx Language Association ](https://www.rexxla.org/)
 <img src="docs/rexxla.png" alt="markdown language" width="100" height="100">
 
-
 ## LICENSE
 Copyright © 2026 by Volnei Cervi Puttini [README FIRST](LICENSE.md)
-
 
 ## CRÉDITOS
 
