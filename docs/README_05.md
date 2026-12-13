@@ -1,6 +1,6 @@
 ### **Criando um laboratório para Linux/s390x: Emulando o LinuxONE/s390x no x86_64**
 
-Primeiramente, não pretendo ser muito extenso nesse texto. Os procedimentos estão disponíveis nas seções ao final deste texto.
+Primeiramente, não pretendo ser muito extenso. Os procedimentos estão disponíveis nas seções ao final do texto.
 
 Conseguir ter acesso a um mainframe LinuxONE, pode ser um processo frustrante, já que devido aos custos de processamento e outros fatores comerciais envolvidos, a liberação de uso do sistema com o objetivo de aprendizado, testes, etc, acaba por ser bastante restrito. Aí temos um pequeno paradoxo: A IBM divulga e incentiva o uso e aprendizado, mas quando o assunto é ter acesso direto ao ambiente, ai realmente eles complicam/elitizam bastante.
 
