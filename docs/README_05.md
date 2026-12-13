@@ -1,6 +1,6 @@
 ### **Criando um laboratório para Linux/s390x: Emulando o LinuxONE/s390x no x86_64**
 
-Primeiramente, não pretendo ser muito extenso nesse texto. Todos os procedimentos estão disponíveis no Github: [https://github.com/vcputtini/rexx-on-linuxone](https://github.com/vcputtini/rexx-on-linuxone), já que estou usando este ambiente para desenvolvimento de automação em linguagem REXX e empacotamento de aplicações nativas no Linux/s390x.
+Primeiramente, não pretendo ser muito extenso nesse texto. Os procedimentos estão disponíveis nas seções ao final deste texto.
 
 Conseguir ter acesso a um mainframe LinuxONE, pode ser um processo frustrante, já que devido aos custos de processamento e outros fatores comerciais envolvidos, a liberação de uso do sistema com o objetivo de aprendizado, testes, etc, acaba por ser bastante restrito. Aí temos um pequeno paradoxo: A IBM divulga e incentiva o uso e aprendizado, mas quando o assunto é ter acesso direto ao ambiente, ai realmente eles complicam/elitizam bastante.
 
