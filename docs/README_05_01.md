@@ -69,16 +69,15 @@ sudo qemu-img create -f qcow2 \
 
 ### 4.1. Criando o ambiente para o Laboratório
 
-
 Criando a área de trabalho no Fedora
 ```
-sudo mkdir -p /mnt/vms390x/image
+sudo mkdir -p /mnt/vms390x/images /mnt/vms390x/system
 ```
 
 Baixando a imagem de instalação do Rocky Linux 10.
 Voce poderá optar pela ISO completa ou a mínima. Porém aconselhamos o uso da imagem mínima, e instalar quando necessários pacotes adicionais. Isso economiza tempo de instalação e garante um ambiente despoluído.
 ```
-cd /mnt/vms390x
+cd /mnt/vms390x/images
 
 # ISO Mininal
 wget https://download.rockylinux.org/pub/rocky/10/isos/x86_64/Rocky-10.3-x86_64-minimal.iso
@@ -89,21 +88,22 @@ wget https://download.rockylinux.org/pub/rocky/10/isos/x86_64/Rocky-10.3-x86_64-
 
 Provisionando a imagem para instalação da VM
 ```
-cd /mnt/vms390x/image
+cd /mnt/vms390x/system
+
+# NOTA: A imagem deve ter ao menos 15G
 
 sudo qemu-img create -f qcow2 \
 -o preallocation=metadata,cluster_size=65536 vm-100-s390x-disk01.qcow2 40G
 
 ```
 
-Criando o script de instalação mínimo (sem otimizações)
-
+Criando o script de instalação mínimo (sem otimizações).
 ```
 # Use root/sudo
 
 cd /mnt/vms390x
 
-# Copie o código abaixo:
+# Execute os comandos abaixo:
 
 cat << 'EOF' > install.sh
 #!/bin/env bash
@@ -114,26 +114,36 @@ __CORES="2"
 __THREADS="1"
 __VCPUS="2"
 
+__VM_UUID=$(uuidgen 2>/dev/null || uuid) || true
 
-VM_UUID=$(uuidgen 2>/dev/null || uuid) || true
-
-# O parametro --ram VALOR, deve ter VALOR >= 2048
+# Nota:
+# 1) O parametro --ram VALOR, deve ter VALOR >= 2048
+# 2) Sera criada uma VM com IP dinânico
+# 3) IMPORTANTE: 
+#    DEVE ser configurado o parametro --cpu max : Habilita todos os recursos
+#    suportados pelo acelerador no host atual
 
 virt-install --connect qemu:///system \
   --name vm-100 \
-  --uuid ${VM_UUID} \
+  --uuid ${__VM_UUID} \
   --arch s390x \
   --machine s390-ccw-virtio-10.2 \
   --memory 4096 \
-  --memorybacking hugepages=on,nosharepages=on,locked=on \
   --vcpus sockets=${__SOCKETS},cores=${__CORES},threads=${__THREADS},maxvcpus="${__VCPUS}" \
   --cpu max \
   --clock offset=utc \
-  --disk /mnt/vms390x/vm-100-s390x-disk01.qcow2,format=qcow2,bus=virtio,cache=none \
-  --network bridge=<INFORME NOME DA NIC BRIDGE>,
+  --disk path=/mnt/s390x/system/vm-100-s390x-disk01-s390x-disk01.qcow2,format=qcow2,bus=virtio \
+  --cdrom /mnt/s390x/images/Rocky-10.3-s390x-minimal.iso \
+  --os-variant fedora-unknown \
+  --network network=default,model=virtio \
+  --graphics none \
+  --console pty,target_type=sclp
 
 EOF
 
+# Executar o script
+chmod 0755 install.sh
+./install.sh
 
 ```
 
