@@ -73,6 +73,11 @@ Aconselho usar o Rocky Linux devido a sua compatibilidade com o RHEL, já que no
 
 Se você já montou ou está montando um lab `s390x` em host `x86_64`, qual foi o maior gargalo ou erro que você enfrentou no boot ou na rede?
 
+### Como Fazer
+
+[TESTE](README_05_01.md)
+
+
 **Referências**
 
 IBM. **Integrated Facility for Linux (IFL)**. Armonk, NY, [2025/2026]. Disponível em: [https://www.ibm.com/products/integrated-facility-for-linux](https://www.ibm.com/products/integrated-facility-for-linux). Acesso em: 25 nov. 2026.
