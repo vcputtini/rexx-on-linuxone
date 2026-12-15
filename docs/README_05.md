@@ -69,13 +69,11 @@ Aconselho usar o Rocky Linux devido a sua compatibilidade com o RHEL, já que no
 
 - **Base para automação:** Facilita padronizar definições XML e comandos de provisionamento para recriar o laboratório sempre que necessário.
 
+### [Laborário: Como fazer](README_05_01.md)
+
 #### **Conte-me:**
 
 Se você já montou ou está montando um lab `s390x` em host `x86_64`, qual foi o maior gargalo ou erro que você enfrentou no boot ou na rede?
-
-### Como Fazer
-
-[TESTE](README_05_01.md)
 
 
 **Referências**
