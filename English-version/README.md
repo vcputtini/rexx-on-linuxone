@@ -16,6 +16,7 @@ Since LinuxONE is part of the IBM Z family, it makes complete sense to integrate
 3.2 [Refactored .spec File for RHEL9/s390x](docs/README_02_02.md)<br>
 4. [Configuring the VIM Editor](docs/README_03.md)
 5. [Examples](docs/README_04.md)
+6. [Emulating LinuxONE/s390x on x86_64](docs/README_05.md)
 
 ## [The Rexx Language Association ](https://www.rexxla.org/)
 <img src="docs/rexxla.png" alt="markdown language" width="100" height="100">
