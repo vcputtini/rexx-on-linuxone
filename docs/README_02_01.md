@@ -1,43 +1,43 @@
-## Prerequisites
+## Pré-requisitos
 
-A few prerequisites need to be met so that compiling and building the RPM packages goes smoothly.
+É necessário que alguns pré-requisitos sejam atendidos, para que a compilação e geração dos pacotes RPMs ocorram com tranquilidade.
 
-*Note*: If you don't have one yet, create an IBM LinuxONE Community account in order to spin up a Linux RHEL 9.8 instance. One important note: This document is dedicated to the RHEL9+ distribution; for other distros, adjustments will be needed.
+*Nota*: Caso ainda não possua crie uma conta no IBM LinuxONE Community, a fim de criar uma instância Linux RHEL 9.8. Aqui um ponto importante: Este documento é dedicado à distribuição RHEL9+, para outras distros adapções deverão ser efetuadas.
 
-*Note*: We will indicate the privilege level required to run each command: [ROOT] (via sudo or logged in as root) or [NPRIV] regular user.
+*Nota*: Será informado com qual nível de privilégios os comandos deverão ser executados: [ROOT] (via sudo ou logado como root) ou [NPRIV] usuário comum.
 
-1) Hardware, Architecture, and Repository Validation
+1) Validação de hardware, Arquitetura e Repositórios
 
-Confirm the IBM LinuxONE hardware level and enable (if needed) the CodeReady Linux Builder (CRB) repository, required for RHEL9.8 -devel packages.<br>
-*Note*: In my case, when I created the instance, I didn't need to enable the repository, only install the required packages.
+Confirme o nível de hardware IBM LinuxONE e habilite (se necessário) o repositório CodeReady Linux Builder (CRB), exigido para pacotes -devel do RHEL9.8.<br>
+*Nota*: No meu caso, quando criei a instância, não foi preciso ativar o repositório, mas somente instalar os pacotes necessários.
 
 ```
-# [NPRIV] Validate s390x architecture and exact RHEL version
+# [NPRIV] Validar arquitetura s390x e versão exata do RHEL
 uname -m && cat /etc/redhat-release
 
-# Expected output
+# Saida esperada
 s390x
 Red Hat Enterprise Linux release 9.9 (Plow)
 ```
 
 ```
-# [NPRIV] Check IBM LinuxONE CPU instructions (facilities)
+# [NPRIV] Verificar instruções da CPU IBM LinuxONE (facilities)
 
 lscpu | grep -E "Architecture|Model name|Machine type"
 
-# Expected output
+# Saida esperada
 Architecture:                            s390x
 Machine type:                            9175
 ```
 
-Enable CRB repository (needed for development dependencies on RHEL 9.8)
+Habilitar repositório CRB (necessário para dependências de desenvolvimento no RHEL 9.8)
 ```
 sudo subscription-manager repos --enable=codeready-builder-for-rhel-9-s390x-rpms
 ```
 
-2) Installing the RPM Build Toolchain
+2) Instação do Toolchain de Build RPM
 
-Install the tools needed to package Regina REXX:
+Instale as ferramentas necessárias para empacotar o Regina REXX:
 
 ```
 # [ROOT]
@@ -56,15 +56,15 @@ tar \
 wget
 ```
 
-3) Setting Up the rpmbuild Tree and Fetching the Regina REXX Source
+3) Estruturação da Árvore rpmbuild e Aquisição do Fonte Regina REXX
 
-It is advisable to always run the build as a non-privileged user, avoiding corruption of the host system in case the Makefile fails.
+É aconselhável exectar o build sempre como usuário não-privilegiado, evitando corrupção do sistema host no caso do Makefile falhar.
 
 
 ```
 # [NPRIV]
 #
-# Will create the build tree
+# Irá criar a árvore de build
 # rpmbuild/
 # ├── BUILD
 # ├── RPMS
@@ -72,7 +72,7 @@ It is advisable to always run the build as a non-privileged user, avoiding corru
 # ├── SPECS
 # └── SRPMS
 
-cd ~ # User HOME
+cd ~ # HOME do usuário
 
 rpmdev-setuptree
 
@@ -80,13 +80,15 @@ export REGINA_VER="3.9.7"
 
 cd ~/rpmbuild/SOURCES
 
-# Download official tarball (Note: the project distributes both .tar.gz and .tar.bz2;
+# Download do tarball oficial (Nota: o projeto distribui tanto .tar.gz quanto .tar.bz2;
 
-# the refactored .spec below uses the official .tar.gz from SourceForge)
+# o .spec refatorado abaixo utiliza o .tar.gz oficial do SourceForge)
 
-wget -O "Regina-REXX-${REGINA_VER}.tar.gz" \
-"https://downloads.sourceforge.net/project/regina-rexx/regina-rexx/${REGINA_VER}/Regina-REXX-${REGINA_VER}.tar.gz"
+wget https://sourceforge.net/projects/regina-rexx/files/regina-rexx/${REGINA_VER}/regina-rexx-${REGINA_VER}.tar.gz . || true
 
-# Generate SHA-256 hash for auditing and traceability in air-gapped environments
-sha256sum "Regina-REXX-${REGINA_VER}.tar.gz" > "Regina-REXX-${REGINA_VER}.tar.gz.sha256"
+# Gerar hash SHA-256 para auditoria e rastreabilidade em ambientes air-gapped
+sha256sum "regina-rexx-${REGINA_VER}.tar.gz" > "regina-rexx-${REGINA_VER}.tar.gz.sha256" || true
+
+
 ```
+ 
