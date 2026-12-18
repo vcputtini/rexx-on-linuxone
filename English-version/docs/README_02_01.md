@@ -81,12 +81,12 @@ export REGINA_VER="3.9.7"
 cd ~/rpmbuild/SOURCES
 
 # Download official tarball (Note: the project distributes both .tar.gz and .tar.bz2;
-
 # the refactored .spec below uses the official .tar.gz from SourceForge)
 
-wget -O "Regina-REXX-${REGINA_VER}.tar.gz" \
-"https://downloads.sourceforge.net/project/regina-rexx/regina-rexx/${REGINA_VER}/Regina-REXX-${REGINA_VER}.tar.gz"
+wget https://sourceforge.net/projects/regina-rexx/files/regina-rexx/${REGINA_VER}/regina-rexx-${REGINA_VER}.tar.gz . || true
 
 # Generate SHA-256 hash for auditing and traceability in air-gapped environments
-sha256sum "Regina-REXX-${REGINA_VER}.tar.gz" > "Regina-REXX-${REGINA_VER}.tar.gz.sha256"
+sha256sum "regina-rexx-${REGINA_VER}.tar.gz" > "regina-rexx-${REGINA_VER}.tar.gz.sha256" || true
+
+
 ```
